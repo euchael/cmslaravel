@@ -1,0 +1,104 @@
+====================================================
+  SNEAT LARAVEL 12 - CARA INSTALL
+====================================================
+
+LANGKAH 1: Install Laragon
+--------------------------
+Download dan install Laragon dari:
+https://laragon.org/download/
+
+Pilih "Laragon Full" (sudah include PHP 8.2+, Composer, MySQL)
+Setelah install, buka Laragon dan klik "Start All"
+
+LANGKAH 2: Salin folder assets
+--------------------------
+Copy folder "assets" dari project lama:
+  DARI: sneat-vue\public\assets\
+  KE:   sneat-laravel\public\assets\
+
+Atau bisa juga langsung copy semua isi public (kecuali index.php):
+  sneat-vue\public\assets\      --> sneat-laravel\public\assets\
+
+LANGKAH 3: Jalankan Setup
+--------------------------
+Buka terminal Laragon (klik kanan tray icon > Terminal)
+Masuk ke folder project:
+  cd C:\Users\wenby\Downloads\sneat\sneat-laravel
+
+Jalankan setup script:
+  setup.bat
+
+ATAU jalankan manual satu per satu:
+  composer install
+  copy .env.example .env
+  php artisan key:generate
+  php artisan migrate --seed
+  php artisan storage:link
+
+LANGKAH 4: Jalankan Server
+--------------------------
+  php artisan serve
+
+Buka browser: http://localhost:8000
+
+LANGKAH 5: Buat Akun
+--------------------------
+Buka http://localhost:8000/register
+Daftar dengan email dan password
+
+====================================================
+  STRUKTUR PROJECT
+====================================================
+
+sneat-laravel/
+├── app/
+│   ├── Http/Controllers/
+│   │   ├── Auth/LoginController.php      <- Login & Logout
+│   │   ├── Auth/RegisterController.php   <- Register
+│   │   ├── DashboardController.php       <- Halaman Dashboard
+│   │   ├── AccountController.php         <- Account Settings
+│   │   └── MenuController.php            <- CRUD Menu
+│   └── Models/
+│       ├── User.php                      <- Model User
+│       └── Menu.php                      <- Model Menu
+├── resources/views/
+│   ├── layouts/
+│   │   ├── app.blade.php                 <- Layout utama (sidebar+navbar)
+│   │   └── auth.blade.php                <- Layout login/register
+│   ├── dashboard.blade.php               <- Halaman Dashboard
+│   ├── auth/
+│   │   ├── login.blade.php               <- Halaman Login
+│   │   └── register.blade.php            <- Halaman Register
+│   └── account/
+│       ├── index.blade.php               <- Account Settings
+│       └── list-menu.blade.php           <- List Menu (CRUD)
+├── routes/web.php                        <- Semua route
+├── database/migrations/                  <- Migrasi database
+└── public/assets/                        <- Assets Sneat (copy dari Vue project)
+
+====================================================
+  HALAMAN YANG TERSEDIA
+====================================================
+
+/ (Dashboard)          - Halaman utama dengan charts
+/login                 - Halaman login
+/register              - Halaman register
+/logout                - Logout (POST)
+/account               - Account Settings
+/account/list-menu     - Manajemen Menu (CRUD)
+
+====================================================
+  DATABASE
+====================================================
+
+Menggunakan SQLite (file: database/database.sqlite)
+Untuk pakai MySQL, edit .env:
+  DB_CONNECTION=mysql
+  DB_HOST=127.0.0.1
+  DB_PORT=3306
+  DB_DATABASE=sneat_laravel
+  DB_USERNAME=root
+  DB_PASSWORD=
+Lalu jalankan: php artisan migrate --seed
+
+====================================================
